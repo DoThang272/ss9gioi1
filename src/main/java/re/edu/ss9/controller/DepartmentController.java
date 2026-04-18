@@ -23,7 +23,10 @@ public class DepartmentController {
 
     @PostMapping
     public ResponseEntity<ApiResponse<Department>> createDepartment(@Valid @RequestBody DepartmentDTO departmentDTO){
+        
         Department department = departmentService.createDepartment(departmentDTO);
+
+
         ApiResponse<Department> response = ApiResponse.<Department>builder()
             .status(201)
             .message("Phòng ban được tạo thành công")
